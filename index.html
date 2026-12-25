@@ -8,36 +8,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root{--bg:#f5f7f2;--paper:#fff;--ink:#202b25;--muted:#829087;--line:#e8ede7;--green:#2d7655;--deep:#194d39;--mint:#eaf4ed;--yellow:#f0bd58;--shadow:0 14px 40px #173d2810}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}button{font:inherit;color:inherit;cursor:pointer;border:0} .shell{max-width:1440px;margin:auto;min-height:100vh;display:grid;grid-template-columns:248px 1fr}
     aside{border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;background:#fbfcf9}.brand{display:flex;gap:11px;align-items:center;padding:0 12px 36px;font:800 21px Manrope,sans-serif;letter-spacing:-.7px}.brand-mark{width:34px;height:34px;background:var(--deep);border-radius:12px;display:grid;place-items:center;color:white}.brand-mark svg{width:19px}.nav-label{color:#a1aaa3;font-size:10px;font-weight:700;letter-spacing:1.2px;padding:0 13px 12px}.nav{display:grid;gap:5px}.nav button{height:44px;text-align:left;padding:0 13px;border-radius:12px;background:transparent;color:#77847c;display:flex;align-items:center;gap:12px}.nav button.active{background:#edf4ef;color:var(--deep);font-weight:700}.nav svg{width:18px;height:18px}.side-bottom{margin-top:auto}.plant-mini{background:#f1f6f0;border-radius:16px;padding:15px;margin:12px 4px 18px}.plant-mini small{color:var(--muted)}.plant-line{display:flex;align-items:center;gap:10px;margin:12px 0}.plant-avatar{width:34px;height:34px;border-radius:11px;background:#dcefe1;display:grid;place-items:center;font-size:19px}.plant-line strong{font-size:13px}.online{color:#32835a;font-size:11px;margin-left:auto}.help{font-size:12px;color:#8b968e;padding:8px 12px}
-    main{padding:28px 42px 40px;min-width:0}.topbar{display:flex;justify-content:flex-end;align-items:center;margin-bottom:34px}.user{display:flex;gap:10px;align-items:center}.icon-btn{width:38px;height:38px;border-radius:12px;background:white;border:1px solid var(--line);display:grid;place-items:center;position:relative}.icon-btn svg{width:17px}.dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#e6a34d;top:7px;right:8px;border:1px solid white}.avatar{width:36px;height:36px;border-radius:50%;background:#dfebe2;color:var(--deep);display:grid;place-items:center;font-weight:700}.user-name{font-size:12px;font-weight:700}.user-role{color:#9aa49c;font-size:11px;margin-top:2px}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}.eyebrow{text-transform:uppercase;color:#839087;font-size:10px;font-weight:700;letter-spacing:1.3px}.heading h1{font:700 30px Manrope,sans-serif;letter-spacing:-1.2px;margin:7px 0 4px}.sub{color:#8a958d}.date{color:#7c8980;font-size:12px}.date b{color:var(--ink)}
+    main{padding:28px 42px 40px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.crumb{color:#97a099;font-size:12px}.crumb b{color:#35443a;font-weight:600}.user{display:flex;gap:12px;align-items:center}.icon-btn{width:38px;height:38px;border-radius:12px;background:white;border:1px solid var(--line);display:grid;place-items:center;position:relative}.icon-btn svg{width:17px}.dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#e6a34d;top:7px;right:8px;border:1px solid white}.avatar{width:36px;height:36px;border-radius:50%;background:#dfebe2;color:var(--deep);display:grid;place-items:center;font-weight:700}.user-name{font-size:12px;font-weight:700}.user-role{color:#9aa49c;font-size:11px;margin-top:2px}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}.eyebrow{text-transform:uppercase;color:#839087;font-size:10px;font-weight:700;letter-spacing:1.3px}.heading h1{font:700 30px Manrope,sans-serif;letter-spacing:-1.2px;margin:7px 0 4px}.sub{color:#8a958d}.date{color:#7c8980;font-size:12px}.date b{color:var(--ink)}
     .welcome{background:var(--deep);border-radius:20px;padding:24px 28px;color:white;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;margin-bottom:22px;min-height:148px}.welcome:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff18;border-radius:50%;right:150px;top:-110px;box-shadow:0 0 0 28px #ffffff08,0 0 0 57px #ffffff06}.welcome-copy{position:relative;z-index:1}.welcome h2{font:600 21px Manrope,sans-serif;letter-spacing:-.5px;margin:9px 0 7px}.welcome p{margin:0;color:#c3d7cb;font-size:12px}.welcome .tag{color:#bddfc9;font-size:10px;text-transform:uppercase;letter-spacing:1px}.plant-art{height:118px;width:150px;position:relative;z-index:1;display:grid;place-items:center;font-size:74px;filter:drop-shadow(0 12px 8px #0d352655);transform:translateY(6px)}.plant-art:after{content:"";position:absolute;bottom:0;width:80px;height:35px;background:#c47653;border-radius:8px 8px 24px 24px;z-index:-1;box-shadow:inset 0 -6px #9d5b3e}
     .section-title{display:flex;align-items:center;justify-content:space-between;margin:26px 0 13px}.section-title h2{font:700 15px Manrope,sans-serif;margin:0;letter-spacing:-.2px}.section-title span{color:#95a097;font-size:11px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.metric{background:var(--paper);border:1px solid #edf0eb;border-radius:16px;padding:16px 17px;box-shadow:0 3px 12px #152e1c04;min-width:0}.metric-head{display:flex;justify-content:space-between;align-items:center;color:#758278;font-size:11px}.metric-icon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center}.metric-icon svg{width:16px;height:16px}.i-temp{background:#fff3e8;color:#dc8a48}.i-hum{background:#ebf3ff;color:#6295cf}.i-soil{background:#edf5e8;color:#6f9a59}.metric-value{font:700 26px Manrope,sans-serif;letter-spacing:-1px;margin:12px 0 6px}.metric-value small{font:500 13px 'DM Sans';color:#76847b;letter-spacing:0}.metric-foot{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#9aa39d}.trend{color:#38805a;background:#eff7f0;padding:4px 7px;border-radius:20px}.trend.warn{color:#af7e2d;background:#fff7e7}
     .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.9fr);gap:15px;margin-top:16px}.card{background:white;border:1px solid #edf0eb;border-radius:17px;padding:19px 20px;min-width:0}.card-header{display:flex;justify-content:space-between;align-items:start}.card-header h3{font:700 14px Manrope,sans-serif;margin:0 0 5px}.card-header p{margin:0;color:#98a29a;font-size:11px}.select{border:1px solid var(--line);border-radius:9px;background:white;color:#65736a;padding:7px 10px;font-size:10px}.chart-wrap{height:180px;position:relative;margin-top:14px}.chart-wrap svg{width:100%;height:100%;overflow:visible}.chart-labels{display:flex;justify-content:space-between;color:#a2aaa4;font-size:9px;margin-top:3px}.legend{display:flex;gap:15px;font-size:10px;color:#839087}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:7px;height:7px;background:#3b8b62;border-radius:50%}.legend span:nth-child(2) i{background:#f0bd58}
     .health{display:flex;align-items:center;gap:17px;padding:16px 0 12px}.ring{width:86px;height:86px;border-radius:50%;background:conic-gradient(#4a956d 0 83%,#edf2ed 83%);display:grid;place-items:center;position:relative;flex:none}.ring:after{content:"";position:absolute;inset:7px;background:white;border-radius:50%}.ring span{position:relative;z-index:1;font:700 21px Manrope,sans-serif}.health-copy strong{font:700 13px Manrope,sans-serif}.health-copy p{font-size:10px;line-height:1.6;color:#8b978f;margin:6px 0 0}.health-list{border-top:1px solid var(--line);padding-top:9px;display:grid;gap:2px}.health-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:11px}.health-row span:first-child{color:#7f8c82;display:flex;gap:8px;align-items:center}.tiny{width:7px;height:7px;background:#56a477;border-radius:50%}.health-row b{font-size:10px;color:#47805d}.health-row b.attention{color:#c18c36}
-    .bottom-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:15px;margin-top:15px}.activity{display:grid;gap:0;margin-top:10px}.event{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid #f0f2ef}.event:last-child{border:0;padding-bottom:0}.event-icon{width:32px;height:32px;background:#f0f6f0;border-radius:10px;display:grid;place-items:center;font-size:15px}.event strong{font-size:11px}.event p{font-size:10px;color:#929d95;margin:3px 0 0}.event time{margin-left:auto;color:#a2aaa4;font-size:9px;white-space:nowrap}.action-card{background:#f4f8f3;border:1px solid #e8efe8;border-radius:17px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}.action-top{display:flex;gap:12px;align-items:center}.action-emoji{width:42px;height:42px;border-radius:13px;background:#e3efe3;display:grid;place-items:center;font-size:21px}.action-card h3{font:700 14px Manrope,sans-serif;margin:0 0 4px}.action-card p{color:#839087;font-size:11px;margin:0;line-height:1.5}.action-foot{margin-top:18px;display:flex;justify-content:space-between;align-items:center}.action-foot span{font-size:10px;color:#849087}.water-btn{background:var(--deep);color:white;border-radius:10px;padding:10px 14px;font-weight:700;font-size:11px;transition:.2s}.water-btn:hover{background:#28674a;transform:translateY(-1px)}.water-btn:disabled{opacity:.65;cursor:default;transform:none}.toast{position:fixed;bottom:22px;right:22px;background:#203f30;color:white;padding:13px 17px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:50}.toast.show{opacity:1;transform:translateY(0)}
+    .bottom-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:15px;margin-top:15px}.activity{display:grid;gap:0;margin-top:10px}.event{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid #f0f2ef}.event:last-child{border:0;padding-bottom:0}.event-icon{width:32px;height:32px;background:#f0f6f0;border-radius:10px;display:grid;place-items:center;font-size:15px}.event strong{font-size:11px}.event p{font-size:10px;color:#929d95;margin:3px 0 0}.event time{margin-left:auto;color:#a2aaa4;font-size:9px;white-space:nowrap}.action-card{background:#f4f8f3;border:1px solid #e8efe8;border-radius:17px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}.action-top{display:flex;gap:12px;align-items:center}.action-emoji{width:42px;height:42px;border-radius:13px;background:#e3efe3;display:grid;place-items:center;font-size:21px}.action-card h3{font:700 14px Manrope,sans-serif;margin:0 0 4px}.action-card p{color:#839087;font-size:11px;margin:0;line-height:1.5}.action-foot{margin-top:18px;display:flex;justify-content:space-between;align-items:center}.action-foot span{font-size:10px;color:#849087}.water-btn{background:var(--deep);color:white;border-radius:10px;padding:10px 14px;font-weight:700;font-size:11px;transition:.2s}.water-btn:hover{background:#28674a;transform:translateY(-1px)}.water-btn:disabled{opacity:.65;cursor:default;transform:none}.toast{position:fixed;bottom:22px;right:22px;background:#203f30;color:white;padding:13px 17px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
     @media(max-width:1050px){.shell{grid-template-columns:210px 1fr}main{padding:25px}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.shell{display:block}aside{display:none}main{padding:19px 16px 30px}.topbar{margin-bottom:25px}.heading{align-items:start}.heading h1{font-size:25px}.date{display:none}.welcome{padding:21px;min-height:140px}.welcome h2{font-size:18px}.plant-art{width:90px;font-size:59px}.plant-art:after{width:67px;height:29px}.metrics{gap:9px}.metric{padding:13px}.metric-value{font-size:23px}.grid,.bottom-grid{grid-template-columns:1fr}.card{padding:17px}.chart-wrap{height:165px}.user-role{display:none}}@media(max-width:390px){.metrics{grid-template-columns:1fr 1fr}.metric-foot{font-size:9px}.trend{padding:3px 5px}.user-name{display:none}}
-    .connect-btn{background:var(--deep);color:#fff;border-radius:10px;padding:10px 12px;font-size:11px;font-weight:700;white-space:nowrap}.connect-btn.connected{background:#eaf4ed;color:#2d7655}.logout-btn{background:#fff;border:1px solid var(--line);color:#5c6b61;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:600;white-space:nowrap}
-    .login-screen{position:fixed;inset:0;z-index:30;background:#f5f7f2ed;backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px;overflow:auto}.login-screen[hidden]{display:none}.login-card{background:white;border:1px solid var(--line);box-shadow:0 22px 70px #183c281a;border-radius:22px;padding:30px;width:min(100%,420px)}.login-card h1{font:700 24px Manrope,sans-serif;margin:0 0 8px}.login-card p{color:#849087;font-size:12px;line-height:1.6;margin:0 0 18px}.login-card label{display:block;font-size:11px;font-weight:700;margin:11px 0 6px}.login-card input{width:100%;border:1px solid #e4eae4;border-radius:10px;padding:11px 12px;font:14px 'DM Sans';outline:none}.login-card input:focus{border-color:#5b9a73;box-shadow:0 0 0 3px #5b9a7318}.login-card select{width:100%;border:1px solid #e4eae4;border-radius:10px;padding:11px 12px;background:#fff;font:14px 'DM Sans';color:var(--ink)}.login-submit,.gate-connect{width:100%;background:var(--deep);color:white;border-radius:10px;padding:13px;font-weight:700;margin-top:16px}.login-submit:disabled,.gate-connect:disabled{opacity:.65;cursor:wait}.gate-alert{padding:11px 13px;border-radius:10px;background:#fff6e8;color:#986d2c;font-size:11px;line-height:1.55;margin-top:13px}.gate-alert.err{background:#fff0ee;color:#b94d45}.gate-alert.ok{background:#e7f4eb;color:#28734d}.gate-small{font-size:10px!important;text-align:center;margin:13px 0 0!important;color:#9ba59e!important}.connect-step[hidden],.login-card[hidden]{display:none}.privacy-note{font-size:10px!important;text-align:center;margin:12px 0 0!important;color:#9ba59e!important}
-    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f2f6f2;padding:5px;border-radius:12px;margin-bottom:16px}.auth-tabs button{padding:9px;border-radius:9px;background:transparent;color:#6c7b71;font-weight:600;font-size:12px}.auth-tabs button.active{background:#fff;color:var(--deep);box-shadow:0 2px 8px #183c2810}
-    .skip-gate{width:100%;background:#f2f6f2;color:#35443a;border-radius:10px;padding:11px;font-weight:600;font-size:12px;margin-top:9px}
-    .care-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.care-tip{padding:13px;background:#f6f8f5;border-radius:12px}.care-tip small{display:block;color:#829087;font-size:10px;margin-bottom:7px}.care-tip strong{font-size:11px;line-height:1.5;font-weight:600}.care-note{margin-top:13px;padding:11px 13px;border-left:3px solid #75a985;background:#f2f7f2;color:#637269;font-size:11px;line-height:1.55;border-radius:0 9px 9px 0}@media(max-width:760px){.care-grid{grid-template-columns:1fr}}
-    .trend.very-good{color:#28734d;background:#e7f4eb}.trend.good{color:#43865b;background:#eff7f0}.trend.medium{color:#a87623;background:#fff7e7}.trend.bad{color:#b94d45;background:#fff0ee}.health-row b.very-good,.health-row b.good{color:#43865b}.health-row b.medium{color:#a87623}.health-row b.bad{color:#b94d45}
+    .connect-btn{background:var(--deep);color:#fff;border-radius:10px;padding:10px 12px;font-size:11px;font-weight:700;white-space:nowrap}.connect-btn.connected{background:#eaf4ed;color:#2d7655}.login-screen{position:fixed;inset:0;z-index:30;background:#f5f7f2ed;backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px;overflow:auto}.login-screen[hidden]{display:none}.login-card{background:white;border:1px solid var(--line);box-shadow:0 22px 70px #183c281a;border-radius:22px;padding:32px;width:min(100%,410px)}.login-card h1{font:700 25px Manrope,sans-serif;margin:0 0 8px}.login-card p{color:#849087;font-size:12px;line-height:1.6;margin:0 0 20px}.login-card label{display:block;font-size:11px;font-weight:700;margin:13px 0 7px}.login-card input{width:100%;border:1px solid #e4eae4;border-radius:10px;padding:12px;font:14px 'DM Sans';outline:none}.login-card input:focus{border-color:#5b9a73;box-shadow:0 0 0 3px #5b9a7318}.login-card select{width:100%;border:1px solid #e4eae4;border-radius:10px;padding:12px;background:#fff;font:14px 'DM Sans';color:var(--ink)}.login-submit,.gate-connect{width:100%;background:var(--deep);color:white;border-radius:10px;padding:13px;font-weight:700;margin-top:18px}.gate-connect:disabled{opacity:.65;cursor:wait}.gate-alert{padding:12px 13px;border-radius:10px;background:#fff6e8;color:#986d2c;font-size:11px;line-height:1.55;margin-top:14px}.gate-small{font-size:10px!important;text-align:center;margin:14px 0 0!important;color:#9ba59e!important}.connect-step[hidden],.login-card[hidden]{display:none}.privacy-note{font-size:10px!important;text-align:center;margin:14px 0 0!important;color:#9ba59e!important}
+    .login-card select{width:100%;border:1px solid #e4eae4;border-radius:10px;padding:12px;background:#fff;font:14px 'DM Sans';color:var(--ink)}.care-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.care-tip{padding:13px;background:#f6f8f5;border-radius:12px}.care-tip small{display:block;color:#829087;font-size:10px;margin-bottom:7px}.care-tip strong{font-size:11px;line-height:1.5;font-weight:600}.care-note{margin-top:13px;padding:11px 13px;border-left:3px solid #75a985;background:#f2f7f2;color:#637269;font-size:11px;line-height:1.55;border-radius:0 9px 9px 0}@media(max-width:760px){.care-grid{grid-template-columns:1fr}}
   </style>
+  <style>.trend.very-good{color:#28734d;background:#e7f4eb}.trend.good{color:#43865b;background:#eff7f0}.trend.medium{color:#a87623;background:#fff7e7}.trend.bad{color:#b94d45;background:#fff0ee}.health-row b.very-good,.health-row b.good{color:#43865b}.health-row b.medium{color:#a87623}.health-row b.bad{color:#b94d45}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;background:#f2f5f1;border-radius:11px;margin:0 0 18px}.auth-tabs button{border-radius:8px;padding:9px;background:transparent;color:#849087;font-size:11px;font-weight:700}.auth-tabs button.active{background:#fff;color:#275b42;box-shadow:0 2px 5px #183c2810}.auth-message{font-size:11px;line-height:1.5;color:#b94d45;margin:10px 0 0!important}.auth-message.ok{color:#2d7655}.auth-message:empty{display:none}</style>
 </head>
 <body>
 <div class="shell">
   <aside>
     <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20c0-7 2-11 8-14 0 7-2 12-8 14Zm0 0C12 14 9 10 4 9c0 6 3 10 8 11Z"/><path d="M12 20v-8"/></svg></span>filiz</div>
-    <nav class="nav"><button class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-6 6c0 7-3 7-3 9h18c0-2-3-2-3-9a6 6 0 0 0-6-6Z"/><path d="M10 21h4"/></svg>Bildirimler</button></nav>
+    <nav class="nav"><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-6 6c0 7-3 7-3 9h18c0-2-3-2-3-9a6 6 0 0 0-6-6Z"/><path d="M10 21h4"/></svg>Bildirimler</button></nav>
     <div class="side-bottom"><div class="nav-label">CİHAZLAR</div><div class="plant-mini"><small>Bağlı cihaz</small><div class="plant-line"><span class="plant-avatar">🪴</span><strong id="plantLabel">Salon Saksısı</strong><span class="online">●</span></div><small id="boardStatus">Deneyap Kart · Demo modu</small></div></div>
   </aside>
   <main>
-    <div class="topbar"><div class="user"><button class="connect-btn" id="connectBtn" title="115200 baud">Kartı Bağla</button><button class="logout-btn" id="logoutBtn" hidden>Çıkış Yap</button><button class="icon-btn" aria-label="Bildirimler"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="#68766d" stroke-width="1.7"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12h4"/></svg></button><div class="avatar" id="userInitial">A</div><div><div class="user-name" id="userFullName">Misafir</div><div class="user-role">Bitki dostu</div></div></div></div>
-    <div class="heading"><div><div class="eyebrow" id="todayLabel">Filiz Akıllı Saksı</div><h1>Merhaba <span style="font-size:24px">☀️</span></h1><div class="sub">Bitkin bugün nasıl hissediyor, bir göz atalım.</div></div><div class="date">Son güncelleme &nbsp;<b id="updated">—</b></div></div>
+    <div class="topbar"><div class="user"><button class="connect-btn" id="connectBtn" title="115200 baud · Satır başına JSON sensör verisi beklenir">Kartı Bağla</button><button class="icon-btn" aria-label="Bildirimler"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="#68766d" stroke-width="1.7"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12h4"/></svg></button><div class="avatar" id="userInitial">A</div><div><div class="user-name" id="userFullName">Ada Yılmaz</div><div class="user-role">Bitki dostu</div></div></div></div>
+    <div class="heading"><div><div class="eyebrow">27 Kasım 2026, Cuma</div><h1>Günaydın, Ada <span style="font-size:24px">☀️</span></h1><div class="sub">Bitkin bugün nasıl hissediyor, bir göz atalım.</div></div><div class="date">Son güncelleme &nbsp;<b id="updated">09:42</b></div></div>
     <section class="welcome"><div class="welcome-copy"><div class="tag">✦ &nbsp; Bugünün bitki notu</div><h2>Biraz güneş, bolca mutluluk.</h2><p>Salon Saksısı'nın ışık seviyesi bugün gayet iyi görünüyor.</p></div><div class="plant-art" aria-hidden="true">🌱</div></section>
     <div class="section-title"><h2>Anlık sensör verileri</h2><span id="dataStatus">● &nbsp; Demo verisi · kart bağlı değil</span></div>
     <section class="metrics">
@@ -50,234 +46,30 @@
       <article class="card"><div class="card-header"><div><h3>Sensör geçmişi</h3><p>Son 24 saatteki değişimler</p></div><select class="select" id="range"><option value="24">Son 24 saat</option><option value="7">Son 7 gün</option></select></div><div class="chart-wrap"><svg viewBox="0 0 620 180" preserveAspectRatio="none" role="img" aria-label="Sıcaklık ve toprak nemi grafiği"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4b936c" stop-opacity=".16"/><stop offset="1" stop-color="#4b936c" stop-opacity="0"/></linearGradient></defs><g stroke="#edf1ed" stroke-width="1"><path d="M35 20H610M35 60H610M35 100H610M35 140H610"/></g><g fill="#a0aaa2" font-size="9" font-family="DM Sans"><text x="0" y="23">30°</text><text x="0" y="63">24°</text><text x="0" y="103">18°</text><text x="0" y="143">12°</text></g><path d="M35 91 C75 86 80 70 120 77S165 97 205 82 255 55 290 64 340 84 375 68 425 45 460 57 510 76 540 61 575 38 610 43 L610 160 L35 160Z" fill="url(#fill)"/><path d="M35 91 C75 86 80 70 120 77S165 97 205 82 255 55 290 64 340 84 375 68 425 45 460 57 510 76 540 61 575 38 610 43" fill="none" stroke="#4a916b" stroke-width="2.5" stroke-linecap="round"/><path d="M35 125 C75 120 85 128 120 119S170 110 205 120 255 128 290 119 340 108 375 116 420 130 460 117 510 107 540 114 580 121 610 108" fill="none" stroke="#e8b856" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/></svg></div><div class="chart-labels"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>Şimdi</span></div><div class="legend" style="margin-top:14px"><span><i></i>Sıcaklık</span><span><i></i>Toprak nemi</span></div></article>
       <article class="card"><div class="card-header"><div><h3>Bitki sağlığı</h3><p>Canlı sensör ölçümlerine göre durum</p></div><span id="healthBadge" class="trend medium">Veri bekleniyor</span></div><div class="health"><div class="ring" id="healthRing"><span id="healthScore">—</span></div><div class="health-copy"><strong id="healthMood">Veri bekleniyor 🌿</strong><p id="healthAdvice">Sensör verileri geldikçe durum güncellenecek.</p></div></div><div class="health-list"><div class="health-row"><span><i class="tiny"></i>Sıcaklık</span><b id="healthTemp">Bekleniyor</b></div><div class="health-row"><span><i class="tiny"></i>Hava nemi</span><b id="healthHumidity">Bekleniyor</b></div><div class="health-row"><span><i class="tiny" style="background:#e5ae4e"></i>Toprak nemi</span><b id="healthSoil">Bekleniyor</b></div></div></article>
     </section>
-    <section class="bottom-grid"><article class="card"><div class="card-header"><div><h3>Son aktiviteler</h3><p>Saksında neler oluyor?</p></div><span style="font-size:11px;color:#4a805e">Kayıtlı veriler</span></div><div class="activity" id="activityList"><div class="event"><span class="event-icon">🌱</span><div><strong>Filiz hazır</strong><p>Deneyap Kart bağlandığında ölçümler hesabına kaydedilir.</p></div><time>Şimdi</time></div></div></article><article class="action-card"><div class="action-top"><span class="action-emoji">🌿</span><div><h3>Bugün için küçük bir adım</h3><p id="actionAdvice">Toprağı kontrol et; nemliyse sulamayı ertele.</p></div></div><div class="action-foot"><span>Toprak nemi: <b id="soilTip">%32</b></span><button class="water-btn" id="water">Bakımı yaptım ✓</button></div></article></section>
+    <section class="bottom-grid"><article class="card"><div class="card-header"><div><h3>Son aktiviteler</h3><p>Saksında neler oluyor?</p></div><span style="font-size:11px;color:#4a805e;cursor:pointer">Tümünü gör →</span></div><div class="activity"><div class="event"><span class="event-icon">💧</span><div><strong>Sulama zamanı yaklaşıyor</strong><p>Toprak nemi ideal seviyenin biraz altında.</p></div><time>Şimdi</time></div><div class="event"><span class="event-icon">📡</span><div><strong>Deneyap Kart bağlandı</strong><p>Sensör verileri güncel olarak aktarılıyor.</p></div><time>08:15</time></div></div></article><article class="action-card"><div class="action-top"><span class="action-emoji">🌿</span><div><h3>Bugün için küçük bir adım</h3><p id="actionAdvice">Toprağı kontrol et; nemliyse sulamayı ertele.</p></div></div><div class="action-foot"><span>Toprak nemi: <b id="soilTip">%32</b></span><button class="water-btn" id="water">Bakımı yaptım ✓</button></div></article></section>
     <div style="text-align:center;color:#a4ada6;font-size:10px;margin-top:26px">Filiz · Deneyap Kart ile akıllı bitki takibi</div>
   </main>
-</div>
-<div class="toast" id="toast">Sulama kaydedildi. Bitkin çok sevinecek! 🌱</div>
-
-<section class="login-screen" id="loginScreen" aria-label="Giriş">
-  <form class="login-card" id="loginForm">
-    <div class="brand" style="padding:0 0 18px"><span class="brand-mark">🌱</span>filiz</div>
-    <div class="auth-tabs">
-      <button type="button" id="tabLogin" class="active">Giriş Yap</button>
-      <button type="button" id="tabSignup">Kayıt Ol</button>
-    </div>
-    <h1 id="authTitle">Hoş geldin!</h1>
-    <p id="authDesc">Hesabına giriş yaparak kendi bitkilerini ve sensör geçmişini takip et.</p>
-
-    <div id="signupFields" hidden>
-      <label for="firstName">Ad</label>
-      <input id="firstName" autocomplete="given-name" maxlength="40" placeholder="Adın">
-      <label for="lastName">Soyad</label>
-      <input id="lastName" autocomplete="family-name" maxlength="50" placeholder="Soyadın">
-      <label for="plantSelect">Hangi bitkiyi yetiştiriyorsun?</label>
-      <select id="plantSelect">
-        <option value="rose" selected>Gül</option>
-        <option value="basil">Fesleğen</option>
-        <option value="tomato">Domates</option>
-        <option value="pothos">Salon sarmaşığı (Pothos)</option>
-        <option value="monstera">Monstera</option>
-        <option value="succulent">Sukulent / kaktüs</option>
-        <option value="orchid">Orkide</option>
-        <option value="other">Başka bir bitki / emin değilim</option>
-      </select>
-    </div>
-
-    <label for="emailInput">E-posta</label>
-    <input id="emailInput" type="email" autocomplete="email" required placeholder="ornek@mail.com">
-    <label for="passwordInput">Şifre</label>
-    <input id="passwordInput" type="password" autocomplete="current-password" required minlength="6" placeholder="En az 6 karakter">
-
-    <button class="login-submit" id="authSubmit" type="submit">Giriş Yap →</button>
-    <div class="gate-alert" id="authMsg" hidden></div>
-    <p class="privacy-note">Verilerin Supabase ile güvenli şekilde saklanır ve yalnızca sana görünür.</p>
-  </form>
-
-  <div class="login-card connect-step" id="connectStep" hidden>
-    <div class="brand" style="padding:0 0 22px"><span class="brand-mark">🌱</span>filiz</div>
-    <h1>Deneyap Kart’ı bağla</h1>
-    <p>Canlı sensör verilerini görmek ve hesabına kaydetmek için Deneyap Kart’ı USB ile bağla.</p>
-    <button class="gate-connect" id="gateConnect" type="button">Kartı bağla</button>
-    <button class="skip-gate" id="skipGate" type="button">Şimdilik demo ile devam et</button>
-    <div class="gate-alert" id="gateMessage">Kart bağlı değilken panelde örnek (demo) veriler gösterilir.</div>
-    <p class="gate-small">Chrome veya Edge kullan; sayfa localhost ya da HTTPS üzerinden açılmalı.</p>
-  </div>
-</section>
-
+</div><div class="toast" id="toast">Sulama kaydedildi. Bitkin çok sevinecek! 🌱</div>
+<section class="login-screen" id="loginScreen" aria-label="Hesap"><form class="login-card" id="loginForm"><div class="brand" style="padding:0 0 24px"><span class="brand-mark">🌱</span>filiz</div><h1 id="authTitle">Hesap oluştur</h1><p id="authDescription">Kullanıcı adı ve parola belirle. E-posta gerekmiyor.</p><div class="auth-tabs"><button type="button" class="active" id="signupTab">Hesap aç</button><button type="button" id="signinTab">Giriş yap</button></div><label for="username">Kullanıcı adı</label><input id="username" autocomplete="username" required minlength="3" maxlength="24" placeholder="Örn. filizci_ada"><label for="password">Parola</label><input id="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" placeholder="En az 8 karakter"><label for="plantSelect" id="plantPrompt">Hangi bitkiyi yetiştiriyorsun?</label><select id="plantSelect" required><option value="" selected disabled>Bitkini seç</option><option value="basil">Fesleğen</option><option value="tomato">Domates</option><option value="pothos">Salon sarmaşığı (Pothos)</option><option value="monstera">Monstera</option><option value="succulent">Sukulent / kaktüs</option><option value="orchid">Orkide</option><option value="rose">Gül</option><option value="other">Başka bir bitki / emin değilim</option></select><button class="login-submit" id="authSubmit" type="submit">Hesap oluştur →</button><p class="auth-message" id="authMessage" role="status"></p><p class="privacy-note">Hesap bu tarayıcıda saklanır. E-posta istemez.</p></form><div class="login-card connect-step" id="connectStep" hidden><div class="brand" style="padding:0 0 24px"><span class="brand-mark">🌱</span>filiz</div><h1>Deneyap Kart’ı bağla</h1><p>Paneli açmak ve sensör verilerini görmek için Deneyap Kart bağlantısı gerekli.</p><button class="gate-connect" id="gateConnect" type="button">Kartı bağla</button><div class="gate-alert" id="gateMessage">Kart bağlanana kadar panel kilitli kalacak. USB ile bağlanan kartı listeden seç.</div><p class="gate-small">Kartın 115200 baud hızında satır sonlu JSON göndermeli. Örnek: {"temperature":24.6,"humidity":58,"soil":32}. Chrome veya Edge kullan; sayfa localhost ya da HTTPS üzerinden açılmalı.</p></div></section>
 <script>
-  const SUPABASE_URL = 'https://zggfaapbktyzajlqhnpd.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_fA_eUDTFMhEaIP_jfXMZPQ_hgHeECbx';
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  let currentUser = null;
-  let currentPlantId = null;
-  let lastSavedAt = 0;
-  let authMode = 'login';
-
-  document.getElementById('todayLabel').textContent = new Date().toLocaleDateString('tr-TR', { day:'numeric', month:'long', year:'numeric', weekday:'long' });
-
   const water=document.getElementById('water'),toast=document.getElementById('toast');
   water.addEventListener('click',()=>{water.disabled=true;water.textContent='Tamamlandı ✓';if(port){toast.textContent='Sulama kaydedildi. Gerçek nem değeri kartın yeni ölçümünde güncellenecek.'}else{demoSoil=48;setMetric('soil',48,'%');toast.textContent='Demo sulaması kaydedildi. Toprak nemi %48 oldu.'}toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2800);setTimeout(()=>{water.disabled=false;water.textContent='Bakımı yaptım ✓'},3000)});
   document.getElementById('range').addEventListener('change',e=>{const labels=document.querySelectorAll('.chart-labels span');if(e.target.value==='7'){['Pzt','Sal','Çar','Per','Cum','Cmt','Bugün'].forEach((v,i)=>labels[i].textContent=v)}else{['00:00','04:00','08:00','12:00','16:00','20:00','Şimdi'].forEach((v,i)=>labels[i].textContent=v)}});
   document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}));
-
-  const loginScreen=document.getElementById('loginScreen'),loginForm=document.getElementById('loginForm'),connectStep=document.getElementById('connectStep'),gateMessage=document.getElementById('gateMessage'),gateConnect=document.getElementById('gateConnect'),skipGate=document.getElementById('skipGate'),logoutBtn=document.getElementById('logoutBtn');
-  const tabLogin=document.getElementById('tabLogin'),tabSignup=document.getElementById('tabSignup'),signupFields=document.getElementById('signupFields'),authTitle=document.getElementById('authTitle'),authDesc=document.getElementById('authDesc'),authSubmit=document.getElementById('authSubmit'),authMsg=document.getElementById('authMsg');
-
-  function setAuthMode(mode){
-    authMode = mode;
-    const isSignup = mode === 'signup';
-    tabLogin.classList.toggle('active', !isSignup);
-    tabSignup.classList.toggle('active', isSignup);
-    signupFields.hidden = !isSignup;
-    document.getElementById('firstName').required = isSignup;
-    document.getElementById('lastName').required = isSignup;
-    authTitle.textContent = isSignup ? 'Hesap oluştur' : 'Hoş geldin!';
-    authDesc.textContent = isSignup ? 'Kendi bitkini eklemek ve verilerini saklamak için kayıt ol.' : 'Hesabına giriş yaparak kendi bitkilerini ve sensör geçmişini takip et.';
-    authSubmit.textContent = isSignup ? 'Kayıt Ol →' : 'Giriş Yap →';
-    authMsg.hidden = true;
-  }
-  tabLogin.addEventListener('click', () => setAuthMode('login'));
-  tabSignup.addEventListener('click', () => setAuthMode('signup'));
-
-  function showAuthMsg(text, type=''){
-    authMsg.textContent = text;
-    authMsg.className = 'gate-alert' + (type ? ' ' + type : '');
-    authMsg.hidden = false;
-  }
+  const loginScreen=document.getElementById('loginScreen'),loginForm=document.getElementById('loginForm'),connectStep=document.getElementById('connectStep'),gateMessage=document.getElementById('gateMessage'),gateConnect=document.getElementById('gateConnect');
   function showConnectionGate(message){loginForm.hidden=true;connectStep.hidden=false;loginScreen.hidden=false;if(message)gateMessage.textContent=message}
   function setName(full){document.getElementById('userFullName').textContent=full;document.getElementById('userInitial').textContent=full.charAt(0).toLocaleUpperCase('tr-TR');document.querySelector('.heading h1').innerHTML='Günaydın, '+full.split(/\s+/)[0]+' <span style="font-size:24px">☀️</span>'}
-
   const plantProfiles={basil:{name:'Fesleğen',light:'Günde birkaç saat güneş alan aydınlık bir yer',water:'Üstteki 2–3 cm toprak kurudukça sula',today:'Işığı kontrol et; toprağın üstü kuruysa sula.',note:'Fesleğen aydınlık ortamı sever. Saksıda su birikmemesine ve toprağın tamamen kupkuru kalmamasına dikkat et.'},tomato:{name:'Domates',light:'Güneş alan, aydınlık bir yer',water:'Toprağı düzenli kontrol et; kurudukça derinlemesine sula',today:'Toprak nemini kontrol et; uzun sürgünleri desteğe bağla.',note:'Domates bol ışık ister. Sulamayı mümkün olduğunca düzenli yap ve yaprakların uzun süre ıslak kalmamasına çalış.'},pothos:{name:'Salon sarmaşığı (Pothos)',light:'Aydınlık, dolaylı ışık; sert öğle güneşinden uzak',water:'Toprağın üst kısmı kuruyunca sula',today:'Toprağı parmağınla kontrol et; hâlâ nemliyse bekle.',note:'Pothos düşük ışığa uyum sağlayabilir; daha aydınlık dolaylı ışıkta daha iyi gelişir. Fazla sulama köklere zarar verebilir.'},monstera:{name:'Monstera',light:'Aydınlık, dolaylı ışık',water:'Üstteki birkaç cm toprak kuruyunca sula',today:'Toprak nemini kontrol et; yaprakları tozdan arındır.',note:'Monstera parlak dolaylı ışığı sever. Yapraklarda yanık oluşmaması için güçlü doğrudan güneşten koru.'},succulent:{name:'Sukulent / kaktüs',light:'Çok aydınlık bir yer; güneşe yavaşça alıştır',water:'Toprak tamamen kuruduktan sonra sula',today:'Toprak nemliyse sulama; saksı drenajını kontrol et.',note:'Sukulentler fazla sudan kolay etkilenir. Drenaj delikli saksı kullan ve sulamalar arasında toprağın kurumasını bekle.'},orchid:{name:'Orkide',light:'Aydınlık, dolaylı ışık',water:'Kökler gümüşî göründüğünde ve yetiştirme ortamı kuruduğunda sula',today:'Köklerin rengini kontrol et; saksıda su bırakma.',note:'Bu öneri yaygın Phalaenopsis orkidesi içindir. Yaprakların ortasında su biriktirme; türüne göre bakım farklılaşabilir.'},rose:{name:'Gül',light:'Günde en az 6 saat güneş alan, havadar bir yer',water:'Toprağın üst kısmı kurudukça kök hizasından sula; yaprakları ıslatma',today:'Gülünü güneş alan yerde tut; toprağı kontrol et ve solmuş çiçekleri temizle.',note:'Güller güneşi ve iyi drenajlı toprağı sever. Saksıdaki gülün su ihtiyacı sıcaklık ve saksı boyutuna göre değişebilir; toprağı kontrol ederek sulama yap.'},other:{name:'Bitkin',light:'Önce aydınlık, dolaylı ışıkta gözlemle',water:'Toprak ve bitki türünü kontrol etmeden sık sulama yapma',today:'Türünü netleştir; toprağı kontrol edip nemliyse sulamayı ertele.',note:'Bitki türünü seçmediğin için bu genel bir başlangıç önerisidir. Türünü yazarsan bakım notlarını ona göre özelleştirebilirim.'}};
-
-  function setPlant(key){
-    const p=plantProfiles[key]||plantProfiles.other;
-    const plantEmoji={basil:'🌿',tomato:'🍅',pothos:'🌿',monstera:'🌱',succulent:'🌵',orchid:'🌸',rose:'🌹',other:'🪴'}[key]||'🪴';
-    document.getElementById('plantLabel').textContent=p.name;
-    document.getElementById('carePlantName').textContent=p.name;
-    document.getElementById('careLight').textContent=p.light;
-    document.getElementById('careWater').textContent=p.water;
-    document.getElementById('careToday').textContent=p.today;
-    document.getElementById('careNote').textContent=p.note;
-    document.getElementById('actionAdvice').textContent=p.today;
-    document.querySelector('.plant-art').textContent=plantEmoji;
-    document.querySelector('.plant-avatar').textContent=plantEmoji;
-    document.querySelector('.welcome h2').textContent='Bakım zamanı: '+p.name;
-    document.querySelector('.welcome p').textContent=p.today;
-  }
-
-  async function loadUserData(user){
-    currentUser = user;
-    logoutBtn.hidden = false;
-    const fullName = user.user_metadata?.full_name || user.email.split('@')[0];
-    setName(fullName);
-    const metaPlant = user.user_metadata?.plant_key || 'rose';
-
-    const { data: plants } = await sb.from('plants').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1);
-    if (plants && plants.length > 0) {
-      currentPlantId = plants[0].id;
-      const foundKey = Object.keys(plantProfiles).find(k => plantProfiles[k].name === plants[0].species) || metaPlant;
-      setPlant(foundKey);
-    } else {
-      setPlant(metaPlant);
-      const { data: inserted } = await sb.from('plants').insert({
-        user_id: user.id,
-        name: plantProfiles[metaPlant].name,
-        species: plantProfiles[metaPlant].name
-      }).select().single();
-      if (inserted) currentPlantId = inserted.id;
-    }
-
-    const { data: readings } = await sb.from('readings').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(5);
-    const list = document.getElementById('activityList');
-    if (readings && readings.length > 0) {
-      list.innerHTML = readings.map(r => {
-        const t = new Date(r.created_at).toLocaleTimeString('tr-TR', { hour:'2-digit', minute:'2-digit' });
-        return `<div class="event"><span class="event-icon">📡</span><div><strong>Sensör kaydı</strong><p>Sıcaklık: ${r.temperature ?? '—'} °C · Hava Nemi: %${r.humidity ?? '—'} · Toprak ADC: ${r.soil_raw ?? '—'}</p></div><time>${t}</time></div>`;
-      }).join('');
-    }
-  }
-
-  async function saveReadingToSupabase(rawValues){
-    if (!currentUser) return;
-    const now = Date.now();
-    if (now - lastSavedAt < 15000) return;
-    lastSavedAt = now;
-    const payload = {
-      user_id: currentUser.id,
-      plant_id: currentPlantId,
-      soil_raw: rawValues.soilRaw !== undefined ? Math.round(rawValues.soilRaw) : null,
-      temperature: rawValues.temp !== undefined ? Number(rawValues.temp) : null,
-      humidity: rawValues.humidity !== undefined ? Number(rawValues.humidity) : null
-    };
-    const { error } = await sb.from('readings').insert(payload);
-    if (!error) {
-      const list = document.getElementById('activityList');
-      const t = new Date().toLocaleTimeString('tr-TR', { hour:'2-digit', minute:'2-digit' });
-      const item = document.createElement('div');
-      item.className = 'event';
-      item.innerHTML = `<span class="event-icon">☁️</span><div><strong>Buluta kaydedildi</strong><p>Sıcaklık: ${payload.temperature ?? '—'} °C · Hava Nemi: %${payload.humidity ?? '—'} · Toprak ADC: ${payload.soil_raw ?? '—'}</p></div><time>${t}</time>`;
-      list.prepend(item);
-      while (list.children.length > 5) list.lastChild.remove();
-    }
-  }
-
-  loginForm.addEventListener('submit', async e => {
-    e.preventDefault();
-    authSubmit.disabled = true;
-    authMsg.hidden = true;
-    const email = document.getElementById('emailInput').value.trim();
-    const password = document.getElementById('passwordInput').value;
-
-    try {
-      if (authMode === 'signup') {
-        const first = document.getElementById('firstName').value.trim();
-        const last = document.getElementById('lastName').value.trim();
-        const plantKey = document.getElementById('plantSelect').value;
-        const { data, error } = await sb.auth.signUp({
-          email, password,
-          options: { data: { full_name: `${first} ${last}`.trim(), plant_key: plantKey } }
-        });
-        if (error) throw error;
-        if (data.session && data.user) {
-          await loadUserData(data.user);
-          showConnectionGate('Hesabın oluşturuldu! İstersen Deneyap Kart’ı şimdi bağla.');
-        } else {
-          showAuthMsg('Kayıt başarılı! E-posta kutunu kontrol edip doğrulama linkine tıkladıktan sonra giriş yapabilirsin.', 'ok');
-          setAuthMode('login');
-        }
-      } else {
-        const { data, error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        await loadUserData(data.user);
-        showConnectionGate('Giriş başarılı! İstersen Deneyap Kart’ı bağla.');
-      }
-    } catch (err) {
-      showAuthMsg(err.message || 'Bir hata oluştu.', 'err');
-    } finally {
-      authSubmit.disabled = false;
-    }
-  });
-
-  skipGate.addEventListener('click', () => { loginScreen.hidden = true; });
-  logoutBtn.addEventListener('click', async () => {
-    await sb.auth.signOut();
-    currentUser = null;
-    currentPlantId = null;
-    logoutBtn.hidden = true;
-    loginForm.hidden = false;
-    connectStep.hidden = true;
-    loginScreen.hidden = false;
-  });
-
-  sb.auth.getSession().then(async ({ data: { session } }) => {
-    if (session?.user) {
-      await loadUserData(session.user);
-      showConnectionGate('Hoş geldin! Deneyap Kart’ı bağlayabilir veya demo ile devam edebilirsin.');
-    }
-  });
-
+  function setPlant(key){const p=plantProfiles[key]||plantProfiles.other,plantEmoji={basil:'🌿',tomato:'🍅',pothos:'🌿',monstera:'🌱',succulent:'🌵',orchid:'🌸',rose:'🌹',other:'🪴'}[key]||'🪴';sessionStorage.setItem('filiz-plant',key);document.getElementById('plantLabel').textContent=p.name;document.getElementById('carePlantName').textContent=p.name;document.getElementById('careLight').textContent=p.light;document.getElementById('careWater').textContent=p.water;document.getElementById('careToday').textContent=p.today;document.getElementById('careNote').textContent=p.note;document.getElementById('actionAdvice').textContent=p.today;document.querySelector('.plant-art').textContent=plantEmoji;document.querySelector('.plant-avatar').textContent=plantEmoji;document.querySelector('.welcome h2').textContent='Bakım zamanı: '+p.name;document.querySelector('.welcome p').textContent=p.today}
+  const signupTab=document.getElementById('signupTab'),signinTab=document.getElementById('signinTab'),authTitle=document.getElementById('authTitle'),authDescription=document.getElementById('authDescription'),authSubmit=document.getElementById('authSubmit'),authMessage=document.getElementById('authMessage'),usernameInput=document.getElementById('username'),passwordInput=document.getElementById('password'),plantSelect=document.getElementById('plantSelect'),plantPrompt=document.getElementById('plantPrompt');let authMode='signup';const accountStoreKey='filiz-browser-accounts-v1';
+  function readAccounts(){try{return JSON.parse(localStorage.getItem(accountStoreKey)||'{}')}catch{return{}}}
+  function setAuthMode(mode){authMode=mode;const signup=mode==='signup';signupTab.classList.toggle('active',signup);signinTab.classList.toggle('active',!signup);authTitle.textContent=signup?'Hesap oluştur':'Tekrar hoş geldin';authDescription.textContent=signup?'Kullanıcı adı ve parola belirle. E-posta gerekmiyor.':'Kullanıcı adın ve parolanla giriş yap.';authSubmit.textContent=signup?'Hesap oluştur →':'Giriş yap →';plantPrompt.hidden=!signup;plantSelect.hidden=!signup;plantSelect.required=signup;passwordInput.autocomplete=signup?'new-password':'current-password';authMessage.textContent='';authMessage.className='auth-message'}
+  signupTab.addEventListener('click',()=>setAuthMode('signup'));signinTab.addEventListener('click',()=>setAuthMode('signin'));
+  function bytesToHex(bytes){return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')}
+  async function hashPassword(password,saltHex){const salt=new Uint8Array(saltHex.match(/.{2}/g).map(byte=>parseInt(byte,16))),material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']),bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},material,256);return bytesToHex(new Uint8Array(bits))}
+  function enterAccount(username,account,message){setName(username);setPlant(account.plant);authMessage.textContent='';showConnectionGate(message)}
+  if(Object.keys(readAccounts()).length)setAuthMode('signin');
+  loginForm.addEventListener('submit',async e=>{e.preventDefault();authMessage.className='auth-message';authMessage.textContent='';const username=usernameInput.value.trim().toLocaleLowerCase('tr-TR'),password=passwordInput.value;if(username.length<3||username.length>24||/\s/.test(username)){authMessage.textContent='Kullanıcı adı 3–24 karakter olmalı ve boşluk içermemeli.';return}if(password.length<8){authMessage.textContent='Parolan en az 8 karakter olmalı.';return}if(!globalThis.crypto?.subtle){authMessage.textContent='Hesap açmak için siteyi HTTPS veya localhost üzerinden aç.';return}try{const accounts=readAccounts();if(authMode==='signup'){if(!plantSelect.value){authMessage.textContent='Yetiştirdiğin bitkiyi seç.';return}if(accounts[username]){authMessage.textContent='Bu kullanıcı adı zaten alınmış. Giriş yapmayı dene.';return}const saltBytes=crypto.getRandomValues(new Uint8Array(16)),salt=bytesToHex(saltBytes),passwordHash=await hashPassword(password,salt),account={salt,passwordHash,plant:plantSelect.value};accounts[username]=account;localStorage.setItem(accountStoreKey,JSON.stringify(accounts));passwordInput.value='';enterAccount(username,account,'Hesap oluşturuldu. Paneli açmak için Deneyap Kart’ı bağla.')}else{const account=accounts[username];if(!account){authMessage.textContent='Kullanıcı adı veya parola yanlış.';return}const passwordHash=await hashPassword(password,account.salt);if(passwordHash!==account.passwordHash){authMessage.textContent='Kullanıcı adı veya parola yanlış.';return}passwordInput.value='';enterAccount(username,account,'Giriş yapıldı. Paneli açmak için Deneyap Kart’ı bağla.')}}catch(error){authMessage.textContent='Hesap kaydedilemedi: '+error.message}});
   const connectBtn=document.getElementById('connectBtn');let port=null,reading=false,boardReader=null;
   const dataStatus=document.getElementById('dataStatus'),boardStatus=document.getElementById('boardStatus');
   const sensorLabels={temp:'Sıcaklık',humidity:'Hava nemi',soil:'Toprak nemi'};let seenSensors=new Set();
@@ -286,11 +78,11 @@
   function qualityFor(id,value){const n=Number(value);if(!Number.isFinite(n))return null;let label='Orta',level='medium',score=60;if(id==='temp'){if(n>=21&&n<=25){label='Çok iyi';level='very-good';score=100}else if(n>=18&&n<=28){label='İyi';level='good';score=82}else if(n<15||n>32){label='Kötü';level='bad';score=30}}else if(id==='humidity'){if(n>=50&&n<=65){label='Çok iyi';level='very-good';score=100}else if(n>=40&&n<=70){label='İyi';level='good';score=82}else if(n<30||n>80){label='Kötü';level='bad';score=30}}else if(id==='soil'){if(n>=40&&n<=55){label='Çok iyi';level='very-good';score=100}else if(n>=35&&n<=60){label='İyi';level='good';score=82}else if(n<25||n>75){label='Kötü';level='bad';score=30}}return{label,level,score}}
   let sensorValues={temp:24.6,humidity:58,soil:32};
   function setQuality(id,value){const result=qualityFor(id,value),status=document.getElementById(id==='soil'?'soilTrend':id+'Status');if(result&&status){status.textContent=result.label;status.className='trend '+result.level}}
-  function updatePlantHealth(){const ids=['temp','humidity','soil'],available=ids.filter(id=>Number.isFinite(sensorValues[id]));for(const id of ids){const row=document.getElementById(id==='temp'?'healthTemp':id==='humidity'?'healthHumidity':'healthSoil'),result=qualityFor(id,sensorValues[id]);row.textContent=result?result.label:'Bekleniyor';row.className=result?result.level:''}if(available.length<3){document.getElementById('healthScore').textContent='—';document.getElementById('healthMood').textContent='Veri bekleniyor 🌿';document.getElementById('healthAdvice').textContent='Tüm sensörlerden ölçüm gelince sağlık özeti güncellenecek.';document.getElementById('healthBadge').textContent='Veri bekleniyor';document.getElementById('healthBadge').className='trend medium';document.getElementById('healthRing').style.background='conic-gradient(#edf2ed 0 100%,#edf2ed 100%)';return}const results=ids.map(id=>({id,...qualityFor(id,sensorValues[id])})),score=Math.round(results.reduce((sum,item)=>sum+item.score,0)/results.length),level=score>=90?'very-good':score>=75?'good':score>=55?'medium':'bad',badge=score>=90?'Çok iyi':score>=75?'İyi':score>=55?'Takip et':'Kötü';document.getElementById('healthScore').textContent=score;document.getElementById('healthBadge').textContent=badge;document.getElementById('healthBadge').className='trend '+level;document.getElementById('healthMood').textContent=score>=90?'Bitkin çok iyi durumda 🌿':score>=75?'Bitkinin durumu iyi 🌿':score>=55?'Biraz takip gerekiyor 🌱':'Bitkin bakım bekliyor 🌱';const weakest=results.reduce((a,b)=>a.score<=b.score?a:b);document.getElementById('healthAdvice').textContent=weakest.score>=82?'Sensör koşulları bitkin için uygun görünüyor.':weakest.id==='soil'?'Toprak nemini kontrol et; sulama önerini bitki rehberinden incele.':weakest.id==='temp'?'Sıcaklık aralığını kontrol et; bitkini uygun bir yere al.':'Hava nemi aralığını takip et; bitki türüne göre ortamı düzenle.';const colors={'very-good':'#39815a',good:'#4a916b',medium:'#e0ad4a',bad:'#d7655c'};document.getElementById('healthRing').style.background='conic-gradient('+colors[level]+' 0 '+score+'%,#edf2ed '+score+'%)'}
-  function setMetric(id,value,unit){const output=document.getElementById(id);if(id==='soil'&&unit==='ADC'){const percent=soilPercentFromRaw(Number(value));output.innerHTML=percent+'<small> %</small>';document.getElementById('soilTip').textContent='%'+percent;document.getElementById('soilHint').textContent='İdeal aralık 35–60% (ADC: '+value+')';sensorValues.soil=percent;setQuality('soil',percent);updatePlantHealth();return}output.innerHTML=value+'<small> '+unit+'</small>';if(['temp','humidity','soil'].includes(id)){const n=Number(value);sensorValues[id]=Number.isFinite(n)?n:null;if(id==='soil'){document.getElementById('soilTip').textContent='%'+value;document.getElementById('soilHint').textContent='İdeal aralık 35–60%'}setQuality(id,value);updatePlantHealth()}}
+  function updatePlantHealth(){const ids=['temp','humidity','soil'],labels={temp:'Sıcaklık',humidity:'Hava nemi',soil:'Toprak nemi'},available=ids.filter(id=>Number.isFinite(sensorValues[id]));for(const id of ids){const row=document.getElementById(id==='temp'?'healthTemp':id==='humidity'?'healthHumidity':'healthSoil'),result=qualityFor(id,sensorValues[id]);row.textContent=result?result.label:'Bekleniyor';row.className=result?result.level:''}if(available.length<3){document.getElementById('healthScore').textContent='—';document.getElementById('healthMood').textContent='Veri bekleniyor 🌿';document.getElementById('healthAdvice').textContent='Tüm sensörlerden ölçüm gelince sağlık özeti güncellenecek.';document.getElementById('healthBadge').textContent='Veri bekleniyor';document.getElementById('healthBadge').className='trend medium';document.getElementById('healthRing').style.background='conic-gradient(#edf2ed 0 100%,#edf2ed 100%)';return}const results=ids.map(id=>({id,...qualityFor(id,sensorValues[id])})),score=Math.round(results.reduce((sum,item)=>sum+item.score,0)/results.length),level=score>=90?'very-good':score>=75?'good':score>=55?'medium':'bad',badge=score>=90?'Çok iyi':score>=75?'İyi':score>=55?'Takip et':'Kötü';document.getElementById('healthScore').textContent=score;document.getElementById('healthBadge').textContent=badge;document.getElementById('healthBadge').className='trend '+level;document.getElementById('healthMood').textContent=score>=90?'Bitkin çok iyi durumda 🌿':score>=75?'Bitkinin durumu iyi 🌿':score>=55?'Biraz takip gerekiyor 🌱':'Bitkin bakım bekliyor 🌱';const weakest=results.reduce((a,b)=>a.score<=b.score?a:b);document.getElementById('healthAdvice').textContent=weakest.score>=82?'Sensör koşulları bitkin için uygun görünüyor.':weakest.id==='soil'?'Toprak nemini kontrol et; sulama önerini bitki rehberinden incele.':weakest.id==='temp'?'Sıcaklık aralığını kontrol et; bitkini uygun bir yere al.':'Hava nemi aralığını takip et; bitki türüne göre ortamı düzenle.';const colors={'very-good':'#39815a',good:'#4a916b',medium:'#e0ad4a',bad:'#d7655c'};document.getElementById('healthRing').style.background='conic-gradient('+colors[level]+' 0 '+score+'%,#edf2ed '+score+'%)'}
+  function setMetric(id,value,unit){const output=document.getElementById(id);if(id==='soil'&&unit==='ADC'){const percent=soilPercentFromRaw(Number(value));output.innerHTML=percent+'<small> %</small>';document.getElementById('soilTip').textContent='%'+percent;document.getElementById('soilHint').textContent='İdeal aralık 35–60%';sensorValues.soil=percent;setQuality('soil',percent);updatePlantHealth();return}output.innerHTML=value+'<small> '+unit+'</small>';if(['temp','humidity','soil'].includes(id)){const n=Number(value);sensorValues[id]=Number.isFinite(n)?n:null;if(id==='soil'){document.getElementById('soilTip').textContent='%'+value;document.getElementById('soilHint').textContent='İdeal aralık 35–60%'}setQuality(id,value);updatePlantHealth()}}
   updatePlantHealth();
   let demoSoil=32;
-  setInterval(()=>{if(port)return;const values={temp:(23.8+Math.random()*1.7).toFixed(1),humidity:Math.round(55+Math.random()*7)};demoSoil=Math.max(0,Math.min(100,demoSoil+(Math.random()-.5)*1.2));setMetric('temp',values.temp,'°C');setMetric('humidity',values.humidity,'%');setMetric('soil',Math.round(demoSoil),'%');document.getElementById('updated').textContent=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})},2500);
+  const demoTimer=setInterval(()=>{if(port)return;const values={temp:(23.8+Math.random()*1.7).toFixed(1),humidity:Math.round(55+Math.random()*7)};demoSoil=Math.max(0,Math.min(100,demoSoil+(Math.random()-.5)*1.2));setMetric('temp',values.temp,'°C');setMetric('humidity',values.humidity,'%');setMetric('soil',Math.round(demoSoil),'%');document.getElementById('updated').textContent=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})},2500);
   function updateFromSerial(line){
     let pairs=[];
     try{const parsed=JSON.parse(line);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))pairs=Object.entries(parsed)}catch{}
@@ -315,15 +107,15 @@
     if(Object.keys(values).length){
       document.getElementById('updated').textContent=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});setConnectionState(true,true);
       const present=Object.keys(sensorLabels).filter(id=>seenSensors.has(id)).map(id=>sensorLabels[id]),missing=Object.keys(sensorLabels).filter(id=>!seenSensors.has(id)).map(id=>sensorLabels[id]);
-      dataStatus.textContent='● Canlı: '+present.join(', ')+(missing.length?' · Beklenen: '+missing.join(', '):'');
-      saveReadingToSupabase(values);
+      dataStatus.textContent='● Canlı: '+present.join(', ')+(missing.length?' · Beklenen: '+missing.join(', '):'')+(values.soilRaw!==undefined?' · Toprak değeri ham ADC; kalibrasyon gerekli':'');
     }else if(line.trim())dataStatus.textContent='● Kart bağlı · veri alanları tanınmadı';
     return Object.keys(values).length;
   }
-  async function readBoard(){const reader=port.readable.getReader(),decoder=new TextDecoder();boardReader=reader;let buffer='';reading=true;try{while(reading){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const lines=buffer.split(/\r?\n/);buffer=lines.pop();lines.forEach(line=>{if(line.trim())updateFromSerial(line.trim())})}}catch(e){if(reading)console.error(e)}finally{reader.releaseLock();boardReader=null;reading=false;const closingPort=port;port=null;if(closingPort){try{await closingPort.close()}catch{}}connectBtn.textContent='Kartı Bağla';connectBtn.classList.remove('connected');setConnectionState(false)}}
-  async function connectBoard(){gateConnect.disabled=true;gateConnect.textContent='Bağlanıyor…';if(!('serial'in navigator)){gateMessage.textContent='Kart bağlanamadı: Bu tarayıcı Web Serial desteklemiyor. Chrome veya Edge kullanıp sayfayı localhost ya da HTTPS üzerinden aç.';gateConnect.disabled=false;gateConnect.textContent='Yeniden dene';return}try{const selectedPort=await navigator.serial.requestPort();await selectedPort.open({baudRate:115200});if(!selectedPort.readable)throw new Error('Karttan seri veri akışı açılamadı.');port=selectedPort;seenSensors.clear();setMetric('temp','—','°C');setMetric('humidity','—','%');setMetric('soil','—','%');connectBtn.textContent='Kart bağlı · Ayır';connectBtn.classList.add('connected');setConnectionState(true,false);loginScreen.hidden=true;readBoard()}catch(e){port=null;gateMessage.textContent=e.name==='NotFoundError'?'Kart seçimi iptal edildi; yeniden deneyebilirsin.':'Kart bağlantı hatası: '+e.message}finally{gateConnect.disabled=false;gateConnect.textContent='Kartı bağla'}}
+  async function readBoard(){const reader=port.readable.getReader(),decoder=new TextDecoder();boardReader=reader;let buffer='';reading=true;try{while(reading){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const lines=buffer.split(/\r?\n/);buffer=lines.pop();lines.forEach(line=>{if(line.trim())updateFromSerial(line.trim())})}}catch(e){if(reading)console.error(e)}finally{reader.releaseLock();boardReader=null;reading=false;const closingPort=port;port=null;if(closingPort){try{await closingPort.close()}catch{}}connectBtn.textContent='Kartı Bağla';connectBtn.classList.remove('connected');setConnectionState(false);showConnectionGate('Kart bağlantısı kesildi. Panel kilitlendi; devam etmek için kartı yeniden bağla.')}}
+  async function connectBoard(){gateConnect.disabled=true;gateConnect.textContent='Bağlanıyor…';if(!('serial'in navigator)){gateMessage.textContent='Kart bağlanamadı: Bu tarayıcı Web Serial desteklemiyor. Chrome veya Edge kullanıp sayfayı localhost ya da HTTPS üzerinden aç.';gateConnect.disabled=false;gateConnect.textContent='Yeniden dene';return}try{const selectedPort=await navigator.serial.requestPort();await selectedPort.open({baudRate:115200});if(!selectedPort.readable)throw new Error('Karttan seri veri akışı açılamadı.');port=selectedPort;seenSensors.clear();setMetric('temp','—','°C');setMetric('humidity','—','%');setMetric('soil','—','%');connectBtn.textContent='Kart bağlı · Ayır';connectBtn.classList.add('connected');setConnectionState(true,false);gateMessage.textContent='Kart bağlandı. Sensör verisi bekleniyor…';loginScreen.hidden=true;readBoard()}catch(e){port=null;gateMessage.textContent=e.name==='NotFoundError'?'Kart seçimi iptal edildi. Panel kilitli kaldı; yeniden deneyebilirsin.':'Kart bağlantı hatası: '+e.message+' Panel kilitli kaldı; kartın USB bağlantısını kontrol edip yeniden dene.'}finally{gateConnect.disabled=false;gateConnect.textContent='Kartı bağla'}}
   gateConnect.addEventListener('click',connectBoard);
-  connectBtn.addEventListener('click',async()=>{if(port){reading=false;try{if(boardReader)await boardReader.cancel()}catch{}}else{connectBoard()}});
+  connectBtn.addEventListener('click',async()=>{if(port){reading=false;try{if(boardReader)await boardReader.cancel()}catch{}}});
 </script>
 </body>
 </html>
+```[cite: 5]
